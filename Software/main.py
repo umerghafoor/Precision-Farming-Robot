@@ -9,13 +9,13 @@ from dot_detection_module import detect_circles, detect_any_shape
 from aruco_mark_detection_module import detect_aruco_markers
 from utility import save_profile, load_profile, HSVControlWindow
 
-DISTANCE = 27
-SCALAR = 30
+DISTANCE = 26
+SCALAR = 37
 BROKER = "192.168.18.29"  # Replace with your MQTT broker address
 PORT = 1883  # MQTT broker port
 TOPIC = "robot/pointer"
 TOPIC_VIDEO = "video/stream" 
-DETECTION_MODE = "CIRCLE"  # "CIRCLE", "SHAPE", "ARUCO"
+DETECTION_MODE = "ARUCO"  # "CIRCLE", "SHAPE", "ARUCO"
 VIDEO_WIDTH = 640
 VIDEO_HEIGHT = 360
 
@@ -55,7 +55,7 @@ def my_camera_mode():
 
     hsv_window = HSVControlWindow()
 
-    cap = cv2.VideoCapture(0)
+    cap = cv2.VideoCapture(1)
     if not cap.isOpened():
         print("Error: Could not open webcam.")
         return
@@ -248,8 +248,8 @@ if __name__ == '__main__':
     client.subscribe(TOPIC_VIDEO)
     client.loop_start()
 
-    my_camera_mode()
+    # my_camera_mode()
     # my_camera_mode_stealth(np.array([169, 83, 121]), np.array([180, 156, 241]))
-    # mqtt_stream()
+    mqtt_stream()
     # mqtt_stream_stealth(np.array([169, 83, 121]), np.array([180, 156, 241]))
     client.disconnect()

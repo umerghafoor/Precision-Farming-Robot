@@ -16,7 +16,7 @@ from PyQt6.QtGui import QImage, QPixmap, QIcon
 from ControllerWidget import ControllerWidget
 
 # MQTT Configuration Constants
-MQTT_BROKER_IP = "192.168.18.29"  # Replace with your MQTT broker IP
+MQTT_BROKER_IP = "192.168.110.180"  # Replace with your MQTT broker IP
 MQTT_PORT = 1883                  # Default MQTT port
 MQTT_TOPIC = "robot/control"      # Topic to publish commands
 MQTT_TOPIC_SUB = "video/stream"   # Topic to publish commands
